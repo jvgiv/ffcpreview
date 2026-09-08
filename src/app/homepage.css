@@ -453,6 +453,29 @@
 
 .stat-home .friction-stat {
   width: 100%;
+  gap: 1.5rem;
+}
+
+.stat-home .stat-title-home {
+  margin-bottom: 0;
+  text-align: center;
+}
+
+@media (min-width: 769px) {
+  .stat-home {
+    width: 100%;
+  }
+
+  .stat-home .stat-item {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 2rem;
+  }
+
+  .stat-home .stat-block {
+    min-width: 0;
+    justify-content: center;
+  }
 }
 
 .stat-title-home {
@@ -572,7 +595,13 @@
 
 .how-p-text {
   color: var(--gray);
-  font-size: 1.5rem;
+  font-size: 1.35rem;
+}
+
+.how-p-text-final {
+  color: var(--gray);
+  font-size: 1.35rem;
+  /* margin-bottom: 1.5rem; */
 }
 
 /* Guided Orientation overview */
@@ -622,12 +651,15 @@
 
 .button-section-actions {
   justify-content: center;
+  gap: 0.25rem;
 }
 
 .button-section-actions-left {
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 0.75rem;
 }
 
@@ -658,7 +690,10 @@
   outline-offset: 4px;
 }
 
-.button-section-actions + .button-section-actions,
+.button-section-actions + .button-section-actions {
+  margin-top: 0.25rem;
+}
+
 .button-section-footer {
   margin-top: 0.75rem;
 }
@@ -705,6 +740,22 @@
 .below-logo-panel {
   padding: clamp(2rem, 4vw, 3.5rem);
   background: var(--black);
+}
+
+.below-logo-benefits,
+.below-logo-process {
+  grid-column: 1 / -1;
+}
+
+.below-logo-process {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 3rem;
+  align-items: start;
+}
+
+.below-logo-process > .below-logo-intro {
+  grid-column: 1 / -1;
 }
 
 .below-logo-intro {
@@ -763,6 +814,7 @@
 .below-logo-process .below-logo-intro > .how-p-text {
   font-family: var(--font-source-sans), sans-serif;
   font-size: 1rem;
+  color: var(--white);
   line-height: 1.6;
 }
 
@@ -789,7 +841,7 @@
 .below-logo-step h2 {
   margin-bottom: 0.25rem;
   font-family: var(--font-bebas-neue), sans-serif;
-  font-size: 1.25rem;
+  font-size: 1.55rem;
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0.03em;
@@ -1268,7 +1320,7 @@
   font-size: .85rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--gray);
+  color: var(--white);
   padding: 0.4rem 0.8rem;
   border: 2px solid var(--border);
 }
@@ -1291,8 +1343,9 @@
 
 .new-cta-image {
   display: block;
-  width: 100%;
+  width: 80%;
   height: auto;
+  margin: 0 auto;
   object-fit: contain;
 }
 
@@ -1469,6 +1522,10 @@
 
   .below-logo-panel {
     padding: 2rem 1.5rem;
+  }
+
+  .below-logo-process {
+    grid-template-columns: 1fr;
   }
 
   .button-section-panel {

@@ -29,18 +29,18 @@ export default function Home() {
           <div className="hero-sub-changes-top">
             {/* Financial stress isn&apos;t mostly a money problem. It&apos;s mostly a fog problem. Far Flung Change clears the fog.  - {" "}
             <strong style={{ color: "var(--white)" }}>Before you reach the Clubhouse.</strong> */}
-            STOP
+            STOP {" "}
             <span style={{ color: "var(--red)" }}>
-              <span style={{ fontWeight: "bold" }}>GUESSING</span> <br />
+              <span style={{ fontWeight: "bold" }}>GUESSING</span> {" "}
             </span>{" "}
-            ABOUT MONEY <br /> MATTERS
+            ABOUT<br /> MONEY MATTERS
           </div>
           <p className="hero-sub-title-text reveal">
             <span style={{ fontWeight: "bold", color: "var(--gray)" }}>
               Financial Orientation helps
-              <br /> you find your bearings,
+              you find your bearings,
               <br /> so your next money move
-              <br /> is{" "}
+              is{" "}
             </span>
             on purpose
           </p>
@@ -154,7 +154,7 @@ export default function Home() {
             <div>
               <Link className="cta-butt-top-page" href="/orientation" aria-label="See How It Works">
                 <Image
-                  src="/buttons/seehow.png"
+                  src="/buttons/seehow1.png"
                   alt="See How It Works"
                   width={200}
                   height={150}

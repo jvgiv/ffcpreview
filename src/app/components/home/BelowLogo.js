@@ -12,7 +12,7 @@ export default function BelowLogo() {
           <p style={{ color: "var(--gray)", fontSize: "1.35rem" }} className="below-logo-subtitle">
             EVERYTHING YOU NEED
             <br />
-            TO FORGE FOG INTO <span style={{ color: "var(--white)" }}>FOCUS</span>
+            TO FORGE <span style={{ fontWeight: "bold" }}>FOG</span> INTO <span style={{ color: "var(--white)" }}>FOCUS</span>
             <br /> <span style={{ textTransform: "lowercase"}}>and nothing you don&apos;t</span>
           </p>
         </div>
@@ -57,9 +57,9 @@ export default function BelowLogo() {
             <span style={{ color: "var(--white)" }}>]</span> PROCESS
           </span>
           <h2 className="below-logo-title">HOW ORIENTATION WORKS</h2>
-          <p className="how-p-text">Financial Orientation comes in two phases.</p>
-          <p className="how-p-text">The first gets you moving.</p>
-          <p className="how-p-text">The second keeps you going.</p>
+          <p className="how-p-text-final">Financial Orientation comes in two phases.</p>
+          <p className="how-p-text-final">The first gets you moving.</p>
+          <p className="how-p-text-final">The second keeps you going.</p>
         </div>
         <div className="below-logo-phase">
           <h1>

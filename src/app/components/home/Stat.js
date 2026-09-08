@@ -6,11 +6,11 @@ export default function Stat() {
     <div className="stat-home">
       
     <div className="friction-stat reveal">
+      <h2 className="stat-title-home">
+        WHAT THE <span style={{ color: "var(--red)" }}>NUMBERS</span> SAY
+      </h2>
       <div className="stat-item">
         <div className="stat-block stat-block-top">
-          <h2 className="stat-title-home">
-            WHAT THE <span style={{ color: "var(--red)" }}>NUMBERS</span> SAY
-          </h2>
           <p className="stat-num">
             98:2 <span>ODDS</span>
           </p>
