@@ -62,25 +62,26 @@ export default function Orientation() {
           </p>
           <br />
           <p>
-            The <strong>Caddy Book of Orientation</strong> starts the process
-            before the first conversation.
+            The <strong>Far Flung Treasure Map</strong> and the{" "}
+            <strong>CaddyBook of Orientation</strong> start the process before
+            our first conversation.
           </p>
           <br />
           <p>
-            Seven elements. About ten minutes. Plain-language prompts that
+            Seven elements. About fifteen minutes. Plain-language prompts that
             surface what&apos;s clear, what&apos;s foggy, and what&apos;s most
             pressing.
           </p>
           <br />
           <p>
             {" "}
-            The notes are yours.{"  "}
+            The map and the book are yours to keep.{"  "}
             <span className={styles.italic}>
               Context before conversation. Every time.
             </span>
           </p>
           <br />
-          <div className={styles.btnRow}>
+          {/* <div className={styles.btnRow}>
             <a
               href="/files/agreement.pdf"
               target="_blank"
@@ -95,7 +96,7 @@ export default function Orientation() {
             >
               Choose a Plan
             </Link>
-          </div>
+          </div> */}
         </div>
       </section>
 
@@ -113,8 +114,8 @@ export default function Orientation() {
           </p>
           <br />
           <p>
-            Not a report card. A living record of attention, updated as fog
-            clears.
+            Not a report card. A living record of attention, updated by you as
+            fog clears. We&apos;ll even update it for our premium orienteers.
           </p>
         </div>
       </section>
@@ -124,7 +125,9 @@ export default function Orientation() {
         className={`${styles.callout} ${styles.revealCard} reveal`}
         style={{ transitionDelay: "0.08s" }}
       >
-        <p className={styles.sectionHeading}>Submit an orientation question</p>
+        <p className={styles.sectionHeading}>
+          Ride the IR-Loop / Submit an orientation question
+        </p>
         <span className="orientation-line"></span>
         <div className={styles.definitionBlock}>
           <div className={styles.sectionCopy}>
@@ -158,49 +161,55 @@ export default function Orientation() {
         className={`${styles.callout} ${styles.revealCard} reveal`}
         style={{ transitionDelay: "0.08s" }}
       >
-        <p className={styles.sectionHeading}>Call your Flight Crew</p>
+        <p className={styles.sectionHeading}>Phone your Flight Crew</p>
         <span className="orientation-line"></span>
         <div className={styles.definitionBlock}>
           <div className={styles.sectionCopy}>
             <div className={styles.crewGrid}>
-            <div className={`${aboutStyles.memberCard} ${styles.revealCard} reveal`}>
-              <p className={aboutStyles.memberName}>Matty the Financial Caddy</p>
-              <Image
-                src="/headshots/matty.png"
-                alt="Matty the Financial Caddy"
-                width={2584}
-                height={2584}
-                className={styles.crewImage}
-              />
+              <div
+                className={`${aboutStyles.memberCard} ${styles.revealCard} reveal`}
+              >
+                <p className={aboutStyles.memberName}>
+                  Matty the Financial Caddy
+                </p>
+                <Image
+                  src="/headshots/matty.png"
+                  alt="Matty the Financial Caddy"
+                  width={2584}
+                  height={2584}
+                  className={styles.crewImage}
+                />
+              </div>
+              <div
+                className={`${aboutStyles.memberCard} ${styles.revealCard} reveal`}
+                style={{ transitionDelay: "0.1s" }}
+              >
+                <p className={aboutStyles.memberName}>Pete the GreensKeeper</p>
+                <Image
+                  src="/headshots/pete.png"
+                  alt="Pete the GreensKeeper"
+                  width={2584}
+                  height={2584}
+                  className={`${styles.crewImage} ${styles.peteCrewImage}`}
+                />
+              </div>
             </div>
-            <div
-              className={`${aboutStyles.memberCard} ${styles.revealCard} reveal`}
-              style={{ transitionDelay: "0.1s" }}
-            >
-              <p className={aboutStyles.memberName}>Pete the GreensKeeper</p>
-              <Image
-                src="/headshots/pete.png"
-                alt="Pete the GreensKeeper"
-                width={2584}
-                height={2584}
-                className={`${styles.crewImage} ${styles.peteCrewImage}`}
-              />
-            </div>
-          </div>
             <p>
-              Your questions don&apos;t have to wait for a written reply. Pick a time
-              and let&apos;s talk through where you are + what you see so we
-              can address what you want to know + where you want to go.
+              Your questions don&apos;t have to wait for a written reply. Pick a
+              time and let&apos;s talk through where you are + what you see so
+              we can address what you want to know + where you want to go.
             </p>
           </div>
-          <div className={styles.definitionAction}>
+          <div
+            className={`${styles.definitionAction} ${styles.centeredAction}`}
+          >
             <a
-              href="https://calendly.com/its-about-time"
+              href={`tel:+4012133405`}
               className="btn-primary"
               rel="noreferrer"
               target="_blank"
             >
-              LET&apos;S CONNECT
+              DIRECT LINE
             </a>
           </div>
         </div>
@@ -211,7 +220,7 @@ export default function Orientation() {
         style={{ transitionDelay: "0.08s" }}
       >
         <p className={styles.sectionHeading}>
-          Compendium of DogStar Definitions
+          DSTAR DEFS / Compendium of DogStar Definitions
         </p>
         <span className="orientation-line"></span>
         <div className={styles.definitionBlock}>
@@ -228,7 +237,10 @@ export default function Orientation() {
             looking at.
           </p>
           <div className={styles.definitionAction}>
-            <Link href="/orientation/definitions" className="btn-ghost">
+            <Link
+              href="/orientation/definitions"
+              className="btn-ghost-ORIENTATIONPAGEREDOUTLINE"
+            >
               Explore DogStar Definitions
             </Link>
           </div>
@@ -266,17 +278,18 @@ export default function Orientation() {
             <h3>Basic</h3>
             <p className={styles.planPrice}>$500</p>
             <p>
-              The Caddy Book, the ScoreCard, the Compendium + Supplements, and
-              one year of Unlimited Orientation Q&amp;A.
+              The Far Flung Treasure Map, the CaddyBook of Orientation, the
+              Orientation ScoreCard, DogStar Definitions + Supplements, and one
+              year of Unlimited Orientation Q&amp;A.
             </p>
           </div>
           <div className={styles.planCard}>
             <h3>Premium</h3>
             <p className={styles.planPrice}>$750</p>
             <p>
-              Everything in Basic, plus dynamic ScoreCard tracking, scheduled
-              check-ins, account aggregation, spending consolidation, and goal
-              identification.
+              Everything in Basic, plus dynamic Orientation ScoreCard tracking,
+              and a personal financial aggregator for tracking saving, spending,
+              budgeting, investing, and goals.
             </p>
           </div>
           <div className={styles.planCard}>
@@ -286,9 +299,10 @@ export default function Orientation() {
               One year. Unlimited Questions. No commissions. No hidden agenda.
             </p>
             <p>
-              Just orientation: know where you&apos;re standing before you take
-              the next step. The fog clears. The picture sharpens. What follows
-              from there is entirely up to you.
+              SIMPLE orientation: know where you&apos;re standing before you
+              take the next step. The fog clears. The picture sharpens.
+              <br className={styles.paragraphBreak} />
+              What follows from there is entirely up to you.
             </p>
             {/* <p className={styles.italic}>
               What follows from there is entirely up to you.

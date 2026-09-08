@@ -145,6 +145,11 @@
   margin-top: 1rem;
 }
 
+.centeredAction {
+  display: flex;
+  justify-content: center;
+}
+
 .crewGrid {
   display: grid;
   width: min(100%, 34rem);
@@ -173,7 +178,7 @@
 
 .pricingGrid {
   display: grid;
-  grid-template-columns: repeat( auto-fit, minmax(240px, 1fr) );
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
   margin-top: 1.25rem;
 }
@@ -182,6 +187,10 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.03);
   padding: 1.5rem;
+}
+
+.planCard:last-child {
+  grid-column: 1 / -1;
 }
 
 .planCard h3 {
@@ -202,6 +211,12 @@
   color: rgba(245, 240, 232, 0.82);
   line-height: 1.75;
   /* text-align: justify; */
+}
+
+.paragraphBreak {
+  display: block;
+  content: "";
+  margin-top: 0.75rem;
 }
 
 .callout {

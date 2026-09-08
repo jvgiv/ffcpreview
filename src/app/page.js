@@ -29,7 +29,7 @@ export default function Home() {
           <div className="hero-sub-changes-top">
             {/* Financial stress isn&apos;t mostly a money problem. It&apos;s mostly a fog problem. Far Flung Change clears the fog.  - {" "}
             <strong style={{ color: "var(--white)" }}>Before you reach the Clubhouse.</strong> */}
-            STOP <br />
+            STOP
             <span style={{ color: "var(--red)" }}>
               <span style={{ fontWeight: "bold" }}>GUESSING</span> <br />
             </span>{" "}
