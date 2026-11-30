@@ -150,7 +150,7 @@ export default function FavoriteCheckbox({ termId }) {
         checked={isFavorite}
         disabled={loading || !authUser?.uid}
         onChange={handleToggle}
-        style={{ display: "none" }}
+        className="visually-hidden favorite-checkbox-input"
       />
       <span>{loading ? "Saving..." : isFavorite ? "Favorite" : "Add to favorites"}</span>
       {error ? <span style={{ color: "#ff9d8f" }}>{error}</span> : null}

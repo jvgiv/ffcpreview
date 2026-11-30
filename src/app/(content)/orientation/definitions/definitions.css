@@ -81,6 +81,11 @@ header {
   border-color: var(--red)
 }
 
+.term-search-input:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
 .hdr-search::placeholder {
   color: var(--mgray)
 }

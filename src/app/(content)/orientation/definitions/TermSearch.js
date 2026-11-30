@@ -55,8 +55,14 @@ export default function TermSearch() {
         margin: "0 auto 1.5rem",
       }}
     >
+      <label htmlFor="term-search" className="visually-hidden">
+        Search definitions
+      </label>
       <input
+        id="term-search"
         type="text"
+        className="term-search-input"
+        autoComplete="off"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search 360 terms..."
@@ -69,12 +75,19 @@ export default function TermSearch() {
           fontSize: "0.8rem",
           letterSpacing: "0.08em",
           padding: "0.75rem 1rem",
-          outline: "none",
           boxSizing: "border-box",
         }}
       />
+      <p id="term-search-status" className="visually-hidden" aria-live="polite">
+        {query.trim()
+          ? results.length === 0
+            ? "No matching terms."
+            : `${results.length} matching term${results.length === 1 ? "" : "s"}. Press Tab to move through them.`
+          : ""}
+      </p>
       {results.length > 0 && (
         <ul
+          aria-label="Search results"
           style={{
             position: "absolute",
             top: "100%",
@@ -140,7 +153,7 @@ export default function TermSearch() {
                       textTransform: "uppercase",
                     }}
                   >
-                    SUPPLEMENTAL DEFINTION *
+                    SUPPLEMENTAL DEFINITION *
                   </span>
                 )}
                 <p

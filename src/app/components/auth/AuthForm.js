@@ -553,11 +553,11 @@ export default function AuthForm({ mode }) {
               ) : null}
 
               {errorMessage ? (
-                <p className={styles.errorMessage}>{errorMessage}</p>
+                <p className={styles.errorMessage} role="alert">{errorMessage}</p>
               ) : null}
 
               {successMessage ? (
-                <p className={styles.successMessage}>{successMessage}</p>
+                <p className={styles.successMessage} role="status">{successMessage}</p>
               ) : null}
 
               <button
