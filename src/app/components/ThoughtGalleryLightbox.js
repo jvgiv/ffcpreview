@@ -9,9 +9,11 @@ import styles from './GameTheory.module.css'
 export default function ThoughtGalleryLightbox({ images, title, copy }) {
   const [index, setIndex] = useState(-1);
   
+      // The enlarged image gets the full story as its alt text, so screen
+      // reader users hear it inside the lightbox too.
       const slides = images.map((img) => ({
           src: img.src,
-          alt: img.alt,
+          alt: [img.alt, img.text].filter(Boolean).join(". "),
           width: img.width,
           height: img.height
       }));
@@ -34,16 +36,18 @@ export default function ThoughtGalleryLightbox({ images, title, copy }) {
       <div className={styles.grid}>
         {images.map(function (img, idx) {
             return (
-                <div
-                    key={idx}
+                <React.Fragment key={idx}>
+                <button
+                    type="button"
                     className={styles.tile}
+                    aria-label={`Enlarge: ${img.alt || `image ${idx + 1} of ${images.length}`}`}
                     onClick={function () {
                         setIndex(idx);
                     }}
                 >
                     <Image
                         src={img.src}
-                        alt={img.alt}
+                        alt=""
                         width={400} // thumbnail size
                         height={300}
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 20vw"
@@ -51,7 +55,10 @@ export default function ThoughtGalleryLightbox({ images, title, copy }) {
                         placeholder="blur"
                         blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAErgH3Xv0Z3QAAAABJRU5ErkJggg=="
                     />
-                </div>
+                </button>
+                {/* Full text of the image, read by screen readers only */}
+                {img.text && <p className="visually-hidden">{img.text}</p>}
+                </React.Fragment>
                 )})}
             
       </div>

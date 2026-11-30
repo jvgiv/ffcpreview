@@ -1,7 +1,16 @@
 'use client';
-import Link from "next/link";
 import React from "react";
 import "../../(content)/caddybook/caddybook.css";
+
+const chapters = [
+  { page: 2, name: "Position", sub: "where you are", fraction: "①" },
+  { page: 3, name: "Terrain", sub: "what surrounds you", fraction: "②" },
+  { page: 4, name: "Forces", sub: "what's acting on you", fraction: "③" },
+  { page: 5, name: "Questions", sub: "what matters now", fraction: "④" },
+  { page: 6, name: "Pace", sub: "where tempo ties in", fraction: "⑤" },
+  { page: 7, name: "Options", sub: "how to scan for lines", fraction: "⑥" },
+  { page: 8, name: "Readiness", sub: "when clarity compounds", fraction: "⑦" },
+];
 
 export default function CaddyBookTOC({ goTo }) {
   return (
@@ -16,55 +25,29 @@ export default function CaddyBookTOC({ goTo }) {
         </p>
         <p className="toc-instructions">Click a chapter to go directly there, or use the navigation buttons below.</p>
         <ul className="toc-list">
-          <li onClick={() =>goTo(2)} className="toc-item">
-            <div className="toc-circle">1</div>
-            <div className="toc-name">
-              Position<span>where you are</span>
-            </div>
-            <div className="toc-fraction">① / ⑦</div>
-          </li>
-          <li onClick={() =>goTo(3)} className="toc-item">
-            <div className="toc-circle">2</div>
-            <div className="toc-name">
-              Terrain<span>what surrounds you</span>
-            </div>
-            <div className="toc-fraction">② / ⑦</div>
-          </li>
-          <li onClick={() =>goTo(4)} className="toc-item">
-            <div className="toc-circle">3</div>
-            <div className="toc-name">
-              Forces<span>what&apos;s acting on you</span>
-            </div>
-            <div className="toc-fraction">③ / ⑦</div>
-          </li>
-          <li onClick={() =>goTo(5)} className="toc-item">
-            <div className="toc-circle">4</div>
-            <div className="toc-name">
-              Questions<span>what matters now</span>
-            </div>
-            <div className="toc-fraction">④ / ⑦</div>
-          </li>
-          <li onClick={() =>goTo(6)} className="toc-item">
-            <div className="toc-circle">5</div>
-            <div className="toc-name">
-              Pace<span>where tempo ties in</span>
-            </div>
-            <div className="toc-fraction">⑤ / ⑦</div>
-          </li>
-          <li onClick={() =>goTo(7)} className="toc-item">
-            <div className="toc-circle">6</div>
-            <div className="toc-name">
-              Options<span>how to scan for lines</span>
-            </div>
-            <div className="toc-fraction">⑥ / ⑦</div>
-          </li>
-          <li onClick={() =>goTo(8)} className="toc-item">
-            <div className="toc-circle">7</div>
-            <div className="toc-name">
-              Readiness<span>when clarity compounds</span>
-            </div>
-            <div className="toc-fraction"><span className="number-7-toc">⑦</span> / ⑦</div>
-          </li>
+          {chapters.map((chapter, i) => (
+            <li key={chapter.page}>
+              <button
+                type="button"
+                className="toc-item"
+                onClick={() => goTo(chapter.page)}
+                aria-label={`Chapter ${i + 1} of ${chapters.length}: ${chapter.name}, ${chapter.sub}`}
+              >
+                <span className="toc-circle" aria-hidden="true">{i + 1}</span>
+                <span className="toc-name">
+                  {chapter.name}<span>{chapter.sub}</span>
+                </span>
+                <span className="toc-fraction" aria-hidden="true">
+                  {i === chapters.length - 1 ? (
+                    <span className="number-7-toc">{chapter.fraction}</span>
+                  ) : (
+                    chapter.fraction
+                  )}{" "}
+                  / ⑦
+                </span>
+              </button>
+            </li>
+          ))}
         </ul>
         <p className="toc-begin">
           Each element has its own page. Space for notes included. Begin

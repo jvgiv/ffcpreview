@@ -14,6 +14,7 @@ import { Button } from "@mui/material";
 import ButtonSection from "./components/home/ButtonSection";
 import Stat from "./components/home/Stat";
 import NewCta from "./components/home/NewCta";
+import SeeBegin from "./components/home/SeeBegin";
 
 export default function Home() {
   return (
@@ -26,7 +27,7 @@ export default function Home() {
             First Financial Advisory
             <br />- Est. 1974 -{" "}
           </p>
-          <div className="hero-sub-changes-top">
+          <h1 className="hero-sub-changes-top">
             {/* Financial stress isn&apos;t mostly a money problem. It&apos;s mostly a fog problem. Far Flung Change clears the fog.  - {" "}
             <strong style={{ color: "var(--white)" }}>Before you reach the Clubhouse.</strong> */}
             STOP {" "}
@@ -34,7 +35,7 @@ export default function Home() {
               <span style={{ fontWeight: "bold" }}>GUESSING</span> {" "}
             </span>{" "}
             ABOUT<br /> MONEY MATTERS
-          </div>
+          </h1>
           <p className="hero-sub-title-text reveal">
             <span style={{ fontWeight: "bold", color: "var(--gray)" }}>
               Financial Orientation helps
@@ -144,14 +145,15 @@ export default function Home() {
             <Image
               className="hero-graphic-image"
               src="/svg/lgs.png"
-              alt="FFC Logo"
+              alt="FFC Logo - Practical Financial Orientation for Growin Up's Sake"
               width={412}
               height={394}
             />
             {/* </div> */}
             {/* </div> */}
 
-            <div>
+              <SeeBegin />
+            {/* <div>
               <Link className="cta-butt-top-page" href="/orientation" aria-label="See How It Works">
                 <Image
                   src="/buttons/seehow1.png"
@@ -168,7 +170,7 @@ export default function Home() {
                   height={150}
                 />
               </Link>
-            </div>
+            </div> */}
 
             <Stat />
 

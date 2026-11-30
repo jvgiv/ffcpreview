@@ -47,6 +47,18 @@ export default function CaddyBook() {
   });
 
   const originalNotesRef = useRef(false);
+  const pageRegionRef = useRef(null);
+  const hasMountedRef = useRef(false);
+
+  // When the page changes, move focus to the new page so screen readers
+  // announce it. Skipped on first load so we don't steal focus.
+  useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+    pageRegionRef.current?.focus({ preventScroll: true });
+  }, [current]);
 
   useEffect(() => {
     const savedData = localStorage.getItem("tempNotes");
@@ -97,6 +109,11 @@ export default function CaddyBook() {
   };
 
   const page = PAGES[current];
+  const pageLabel = page
+    ? `Page ${current + 1} of ${PAGES.length}: ${page.title}, ${page.sub}`
+    : current === 13
+      ? "Notes sent"
+      : "Sending notes failed";
   const memberProfile = {
     displayName: profile?.displayName || authUser?.displayName || "",
     zipCode: profile?.zipCode || "",
@@ -105,16 +122,23 @@ export default function CaddyBook() {
 
   return (
     <div className="page">
-      <CurrentPage
-        index={current}
-        data={elements}
-        notes={notes}
-        handleChange={handleChange}
-        memberProfile={memberProfile}
-        handleSubmit={handleSubmit}
-        onRetrySubmit={() => goTo(current - 1)}
-        goTo={goTo}
-      />
+      <section
+        ref={pageRegionRef}
+        tabIndex={-1}
+        aria-label={pageLabel}
+        className="caddy-page-region"
+      >
+        <CurrentPage
+          index={current}
+          data={elements}
+          notes={notes}
+          handleChange={handleChange}
+          memberProfile={memberProfile}
+          handleSubmit={handleSubmit}
+          onRetrySubmit={() => goTo(current - 1)}
+          goTo={goTo}
+        />
+      </section>
       <NavBar
         notes={notes}
         pages={PAGES}

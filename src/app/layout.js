@@ -58,12 +58,13 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} ${bebasNeue.variable} ${sourceSans.variable} ${dmSans.variable} ${playfair.variable}`}>
+        <a className="skip-link" href="#main-content">Skip to main content</a>
         <AuthProvider>
           <ScrollEffects />
           {/* <TopHeader /> */}
           <Header />
           <SubHeader />
-          <main className="site-content">{children}</main>
+          <main id="main-content" tabIndex={-1} className="site-content">{children}</main>
           <TempFooter />
           <Disclosures />
         </AuthProvider>
