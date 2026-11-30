@@ -294,6 +294,8 @@ export default function ThoughtGallery() {
           {galleries.map((gal, index) => (
             <button
               key={index}
+              type="button"
+              aria-pressed={gallery === index}
               className={`${styles.navButton} ${gallery === index ? styles.active : ""}`}
               onClick={() => setGallery(index)}
             >
