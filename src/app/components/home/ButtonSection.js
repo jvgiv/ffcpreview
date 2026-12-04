@@ -46,6 +46,7 @@ const previewButtons = [
   {
     buttonSrc: "/buttons/dstardefsbutton.png",
     buttonAlt: "DogStar Definitions",
+    href: "/orientation/definitions",
     preview: {
       src: "/buttonpreviews/dsd.png",
       alt: "DogStar Definitions Preview",
@@ -79,7 +80,7 @@ const previewButtons = [
 ];
 
 export default function ButtonSection() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, hasPaid } = useAuth();
   const [lightboxIndex, setLightboxIndex] = useState(-1);
   // The enlarged preview's alt text carries everything written on it, so
   // screen reader users get the same content sighted visitors see.
@@ -168,7 +169,106 @@ export default function ButtonSection() {
         </div>
       )}
 
-      <div className="button-section-panel">
+      {hasPaid ? (
+        <div className="button-section-panel">
+        <p className="button-section-eyebrow">
+          <span style={{ color: "var(--red)" }}>THANK</span> YOU FOR{" "}
+          <span style={{ color: "var(--red)" }}>ENROLLING</span>
+        </p>
+        <h2 className="button-section-title">
+          DIVE INTO{" "}
+          <span style={{ color: "var(--red)" }}>
+            <br />
+            GUIDED ORIENTATION
+          </span>
+        </h2>
+        {/* <div className="button-section-actions">
+          <button
+            type="button"
+            className="button-section-image-button"
+            aria-label={`Open ${previewButtons[2].buttonAlt} preview`}
+            onClick={() => {
+              setLightboxIndex(2);
+            }}
+          >
+            <Image
+              src={previewButtons[2].buttonSrc}
+              alt=""
+              width={175}
+              height={142}
+            />
+          </button>
+        </div> */}
+        <div className="button-section-actions">
+          {/* {previewButtons.slice(3, 5).map((button, index) => ( */}
+            <Link
+              key={previewButtons[3].buttonSrc}
+              type="button"
+              href={previewButtons[3].href}
+              className="button-section-image-button"
+              aria-label={`Open ${previewButtons[3].buttonAlt} preview`}
+              // onClick={() => {
+              //   setLightboxIndex(index + 3);
+              // }}
+            >
+              <Image src={previewButtons[3].buttonSrc} alt="" width={175} height={142} />
+            </Link>
+      
+
+          <div className="button-section-actions">
+            <button
+              type="button"
+              className="button-section-image-button"
+              aria-label={`Open ${previewButtons[4].buttonAlt} preview`}
+              onClick={() => {
+                setLightboxIndex(4);
+              }}
+            >
+              <Image
+                src={previewButtons[4].buttonSrc}
+                alt=""
+                width={175}
+                height={142}
+              />
+            </button>
+          </div>
+
+          <div className="button-section-actions">
+            <button
+              type="button"
+              className="button-section-image-button"
+              aria-label={`Open ${previewButtons[5].buttonAlt} preview`}
+              onClick={() => {
+                setLightboxIndex(5);
+              }}
+            >
+              <Image
+                src={previewButtons[5].buttonSrc}
+                alt=""
+                width={175}
+                height={142}
+              />
+            </button>
+          </div>
+        </div>
+        <div className="button-section-footer">
+          {/* <Link
+            href="/register"
+            aria-label="Enroll and access guided orientation"
+          >
+            <Image
+              src="/buttons/enroll+momorrow.png"
+              alt="See How"
+              width={175}
+              height={142}
+            />
+          </Link> */}
+        </div>
+      </div>
+      ) 
+      : 
+      (
+        <div className="button-section-panel">
         <p className="button-section-eyebrow">
           <span style={{ color: "var(--red)" }}>ENROLL</span> +{" "}
           <span style={{ color: "var(--red)" }}>ACCESS</span>
@@ -243,7 +343,7 @@ export default function ButtonSection() {
             />
           </Link>
         </div>
-      </div>
+      </div>)}
       <Lightbox
         open={lightboxIndex >= 0}
         close={() => {
