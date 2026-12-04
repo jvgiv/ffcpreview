@@ -4,11 +4,25 @@ import Image from "next/image";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import Link from "next/link";
+import { useAuth } from "../auth/AuthProvider";
 
 const previewButtons = [
   {
+    buttonSrc: "/buttons/tmapbutton.png",
+    buttonAlt: "Treasure Map",
+    href: "https://app.asset-map.com/i/wNnE11jm",
+    preview: {
+      src: "/buttonpreviews/map.png",
+      alt: "Treasure Map Preview",
+      text: "Your Far Flung Treasure Map, shown for an example client named Steady Ed. A one-page diagram with Ed in the center and boxes around him for each part of his finances. Income on the left: his job at $75,000 a year, other income, and Social Security. Retirement accounts below that: a 401k, a Roth IRA, a $45,000 Vanguard 401(k), and an old 401k. Insurance across the top: $200,000 term life, $50,000 group term life, other life insurance, and disability insurance. Savings and accounts on the right: checking, a $3,000 brokerage account, an emergency fund, a $12,000 savings account for a future down payment, a vacation fund, a taxable brokerage account, a possible inheritance, and $4,000 in checking. Debts and costs along the bottom and right: $24,000 in federal student loans, a school loan, a home and mortgage, rent, and long-term care for parents. A color-coded legend marks cash flow, property, retirement assets, non-retirement assets, liabilities, insurance, and other categories. Powered by Asset-Map.",
+      width: 1500,
+      height: 1500,
+    },
+  },
+  {
     buttonSrc: "/buttons/caddybookbutton.png",
     buttonAlt: "CaddyBook",
+    href:"/caddybook",
     preview: {
       src: "/buttonpreviews/cb.png",
       alt: "CaddyBook Preview",
@@ -20,21 +34,11 @@ const previewButtons = [
   {
     buttonSrc: "/buttons/scorecardbutton.png",
     buttonAlt: "Scorecard",
+    href: "/scorecard.pdf",
     preview: {
       src: "/buttonpreviews/sc.png",
       alt: "Scorecard Preview",
       text: "Far Flung Change Orientation Scorecard, an 18-hole card. Each hole has columns for Begun, Work in Progress, and Done. Front nine: 1 Accounts, 2 Reserves, 3 Debts, 4 Protection, 5 Benefits, 6 Savings, 7 Cash Flow, 8 Taxes, 9 Net Worth. Back nine: 10 Spending, 11 Timing, 12 Choices, 13 Investing, 14 Purchases, 15 Lifestyle, 16 Family, 17 Volatility, 18 Clarity. Spaces for name, start date, and finish date.",
-      width: 1500,
-      height: 1500,
-    },
-  },
-  {
-    buttonSrc: "/buttons/tmapbutton.png",
-    buttonAlt: "Treasure Map",
-    preview: {
-      src: "/buttonpreviews/map.png",
-      alt: "Treasure Map Preview",
-      text: "Your Far Flung Treasure Map, shown for an example client named Steady Ed. A one-page diagram with Ed in the center and boxes around him for each part of his finances. Income on the left: his job at $75,000 a year, other income, and Social Security. Retirement accounts below that: a 401k, a Roth IRA, a $45,000 Vanguard 401(k), and an old 401k. Insurance across the top: $200,000 term life, $50,000 group term life, other life insurance, and disability insurance. Savings and accounts on the right: checking, a $3,000 brokerage account, an emergency fund, a $12,000 savings account for a future down payment, a vacation fund, a taxable brokerage account, a possible inheritance, and $4,000 in checking. Debts and costs along the bottom and right: $24,000 in federal student loans, a school loan, a home and mortgage, rent, and long-term care for parents. A color-coded legend marks cash flow, property, retirement assets, non-retirement assets, liabilities, insurance, and other categories. Powered by Asset-Map.",
       width: 1500,
       height: 1500,
     },
@@ -76,6 +80,7 @@ const previewButtons = [
 
 
 export default function ButtonSection() {
+  const { isAuthenticated } = useAuth();
   const [lightboxIndex, setLightboxIndex] = useState(-1);
   // The enlarged preview's alt text carries everything written on it, so
   // screen reader users get the same content sighted visitors see.
@@ -88,7 +93,46 @@ export default function ButtonSection() {
 
   return (
     <section className="button-section" aria-label="Orientation options">
-      <div className="button-section-panel">
+      {isAuthenticated ? (
+        <div className="button-section-panel">
+        <p className="button-section-eyebrow">
+          <span style={{ color: "var(--red)" }}>THANK</span> YOU FOR{" "}
+          <span style={{ color: "var(--red)" }}>REGISTERING</span>
+        </p>
+        <h2 className="button-section-title">
+          UTILIZE <span style={{ color: "var(--red)" }}>YOUR FREE ORIENTATION</span> TOOLS
+        </h2>
+        <div className="button-section-actions-left">
+          {previewButtons.slice(0, 3).map((button, index) => (
+            <a
+              key={button.buttonSrc}
+              type="button"
+              href={button.href}
+              target="_blank"
+              className="button-section-image-button"
+              aria-label={`Open ${button.buttonAlt} preview`}
+              // onClick={() => {
+              //   setLightboxIndex(index);
+              // }}
+            >
+              <Image
+                src={button.buttonSrc}
+                alt=""
+                width={175}
+                height={142}
+              />
+            </a>
+          ))}
+        </div>
+        
+        <div className="button-section-footer">
+          <Link href="/logged-in" className="btn-primary dashboard-cta">
+        Go to Dashboard
+    </Link>
+        </div>
+      </div>
+      ) : (
+        <div className="button-section-panel">
         <p className="button-section-eyebrow">
           <span style={{ color: "var(--red)" }}>REGISTER</span> +{" "}
           <span style={{ color: "var(--red)" }}>UNLOCK</span>
@@ -97,7 +141,7 @@ export default function ButtonSection() {
           FREE <span style={{ color: "var(--red)" }}>ORIENTATION</span> TOOLS
         </h2>
         <div className="button-section-actions-left">
-          {previewButtons.slice(0, 2).map((button, index) => (
+          {previewButtons.slice(0, 3).map((button, index) => (
             <button
               key={button.buttonSrc}
               type="button"
@@ -127,7 +171,7 @@ export default function ButtonSection() {
             />
             </Link>
         </div>
-      </div>
+      </div>)}
 
       <div className="button-section-panel">
         <p className="button-section-eyebrow">
@@ -137,7 +181,7 @@ export default function ButtonSection() {
         <h2 className="button-section-title">
           GUIDED <span style={{ color: "var(--red)" }}><br />ORIENTATION</span>
         </h2>
-        <div className="button-section-actions">
+        {/* <div className="button-section-actions">
           <button
             type="button"
             className="button-section-image-button"
@@ -153,7 +197,7 @@ export default function ButtonSection() {
               height={142}
             />
           </button>
-        </div>
+        </div> */}
         <div className="button-section-actions">
             {previewButtons.slice(3, 5).map((button, index) => (
             <button
