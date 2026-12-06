@@ -11,7 +11,7 @@ import { useAuthenticatedProfileImage } from '@/lib/firebase/useAuthenticatedPro
 
 export default function Header() {
   const pathName = usePathname();
-  const { authUser, profile } = useAuth()
+  const { authUser, profile, hasPaid, isAuthenticated } = useAuth()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false)
   const profileMenuRef = useRef(null)
@@ -164,6 +164,15 @@ export default function Header() {
             CADDY BOOK + SCORECARD
           </Link>
         </li> */}
+        {isAuthenticated ? (<li className="ffc-nav-item">
+          <Link
+            className={`ffc-nav-link ${pathName === "/caddybook" ? "active" : "" }`}
+            href="/caddybook"
+            onClick={handleNavClose}
+          >
+            Caddy Book
+          </Link>
+        </li>) : null}
         <li className="ffc-nav-item ffc-nav-item-orientation">
           <Link
             className={`ffc-nav-link ${pathName === "/orientation" ? "active" : "" }`}
@@ -218,6 +227,13 @@ export default function Header() {
                 Call Your Flight Crew
               </Link>
             </li>
+            {hasPaid ? (<li>
+              <Link 
+                className="ffc-home-menu-link" 
+                href="/orientation/definitions">
+                DogStar Definitions
+              </Link>
+            </li>) : null}
           </ul>
         </li>
         <li className="ffc-nav-item">
@@ -279,6 +295,7 @@ export default function Header() {
               SCORECARD
             </Link>
           </li> */}
+          {isAuthenticated ? (
           <li className="ffc-nav-mobile-item">
             <Link
               className={`ffc-nav-link ${pathName === "/caddybook" ? "active" : "" }`}
@@ -287,7 +304,7 @@ export default function Header() {
             >
               CADDY BOOK
             </Link>
-          </li>
+          </li>) : null}
           
           <li className="ffc-nav-mobile-item">
             <Link
@@ -318,11 +335,11 @@ export default function Header() {
                   Call Your Flight Crew
                 </Link>
               </li>
-              {/* <li>
+              {hasPaid ? (<li>
                 <Link className="ffc-home-menu-link" href="/orientation/definitions" onClick={handleNavClose}>
                   DogStar Definitions
                 </Link>
-              </li> */}
+              </li>) : null}
             </ul>
           </li>
           <li className="ffc-nav-mobile-item">
