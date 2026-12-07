@@ -269,7 +269,12 @@ function AccessCard({ item }) {
           {item.ctaLabel}
         </a>
       ) : item.isExternal ? (
-        <a href={item.href} style={actionStyle}>
+        <a
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={actionStyle}
+        >
           {item.ctaLabel}
         </a>
       ) : (
@@ -428,7 +433,7 @@ export default function ClientDashboard({
           description:
             "Begin mapping where you stand now, what matters most, and the financial terrain ahead.",
           meta: "Guided Orienteer resource",
-          href: "mailto:deliberate@FarFlungChange.com?subject=Begin%20My%20Treasure%20Map",
+          href: "https://app.asset-map.com/i/wNnE11jm",
           ctaLabel: "Begin Mapping",
           badgeLabel: "Unlocked",
           badgeTone: "success",
@@ -440,11 +445,11 @@ export default function ClientDashboard({
           description:
             "Download the foundational guide again whenever you want to revisit your orientation.",
           meta: "Orienteer download",
-          href: "/files/CaddyBook.pdf",
-          ctaLabel: "Download CaddyBook",
+          href: "/caddybook",
+          ctaLabel: "Fill Out Your CaddyBook",
           badgeLabel: "Unlocked",
           badgeTone: "success",
-          isDownload: true,
+          // isDownload: true,
         },
       ]
     : registrantAccessItems;

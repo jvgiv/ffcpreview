@@ -212,7 +212,7 @@ function UserCard({ user }) {
         <UserInfoRow label="Phone" value={user.phoneNumber} />
         <UserInfoRow label="Zip Code" value={user.zipCode} />
         <UserInfoRow label="Age Range" value={user.ageRange} />
-        <UserInfoRow label="Joined" value={formatDate(user.createdAt)} />
+        <UserInfoRow label="Registered" value={formatDate(user.createdAt)} />
         <UserInfoRow label="Last Updated" value={formatDate(user.updatedAt)} />
         <UserInfoRow label="UID" value={user.uid} mono />
       </div>

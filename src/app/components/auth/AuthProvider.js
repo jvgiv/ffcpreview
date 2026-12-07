@@ -8,6 +8,10 @@ import {
   ensureFirebaseUserProfile,
 } from "@/lib/firebase/userProfiles";
 import { DEFAULT_USER_ROLE, formatUserRole } from "@/lib/firebase/userRoles";
+import {
+  DEFINITIONS_ACCESS_PURCHASE_SLUGS,
+  hasPaidAccessForPurchases,
+} from "@/lib/access";
 
 const AuthContext = createContext(null);
 
@@ -121,6 +125,12 @@ export function AuthProvider({ children }) {
   const value = {
     ...state,
     isAuthenticated: Boolean(state.authUser),
+    hasPaid:
+      Boolean(state.authUser) &&
+      hasPaidAccessForPurchases(
+        state.profile?.paymentSummary,
+        DEFINITIONS_ACCESS_PURCHASE_SLUGS
+      ),
     role,
     roleLabel: formatUserRole(role),
     refreshProfile,
