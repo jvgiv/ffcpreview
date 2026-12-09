@@ -375,6 +375,7 @@ button.ffc-nav-cta {
   border-top: 1px solid var(--border);
   background: linear-gradient(180deg, #0d0d0d 0%, #080808 100%);
   padding: 2.6rem 2rem 2.1rem;
+  text-align: left;
 }
 
 .ffc-footer-inner {
@@ -398,6 +399,21 @@ button.ffc-nav-cta {
   font-size: 0.84rem;
   line-height: 1.7;
   max-width: 280px;
+}
+
+.ffc-footer-a11y {
+  margin-top: 2rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+}
+
+.ffc-footer-a11y a {
+  color: rgba(245, 240, 232, 0.8);
+  text-decoration: underline;
+}
+
+.ffc-footer-a11y a:hover {
+  color: var(--white);
 }
 
 .ffc-footer-contact {

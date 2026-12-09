@@ -481,8 +481,8 @@ body {
   font-weight: 700;
   font-size: 76px;
   line-height: 1;
-  color: var(--red);
-  opacity: 0.62;
+  color: #d91f2c;
+  /* opacity: 0.62; */
   letter-spacing: -3px;
   user-select: none;
 }
@@ -1513,7 +1513,7 @@ body {
 .nav-sub {
   font-family: "EB Garamond", serif;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.486);
   font-style: italic;
   display: block;
   margin-top: 1px;

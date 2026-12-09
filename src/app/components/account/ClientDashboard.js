@@ -8,6 +8,8 @@ import { getFirebaseAuth } from "@/lib/firebase/auth";
 import { AGE_RANGE_OPTIONS } from "@/lib/firebase/profileOptions";
 import { useAuthenticatedProfileImage } from "@/lib/firebase/useAuthenticatedProfileImage";
 import { getPurchaseBySlug, isPaymentComplete } from "@/lib/purchases";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
 
 const pageStyle = {
   minHeight: "100vh",
@@ -205,6 +207,7 @@ function getAccessBadgeStyles(tone) {
 }
 
 function AccessCard({ item }) {
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const badgeStyles = getAccessBadgeStyles(item.badgeTone);
   const actionStyle = item.isDisabled
     ? disabledButtonStyle
@@ -219,6 +222,7 @@ function AccessCard({ item }) {
         background: item.isDisabled ? "rgba(22, 22, 22, 0.88)" : "rgba(12, 12, 12, 0.9)",
         padding: "1.2rem",
         display: "grid",
+        gridTemplateRows: "1fr auto auto",
         gap: "0.9rem",
         opacity: item.isDisabled ? 0.58 : 1,
       }}
@@ -264,6 +268,23 @@ function AccessCard({ item }) {
         <span style={actionStyle} aria-disabled="true">
           {item.ctaLabel}
         </span>
+      ) : item.isLightbox ? (
+        <>
+          <button
+            type="button"
+            onClick={() => setIsLightboxOpen(true)}
+            style={{ ...actionStyle, cursor: "pointer" }}
+          >
+            {item.ctaLabel}
+          </button>
+          <Lightbox
+            open={isLightboxOpen}
+            close={() => setIsLightboxOpen(false)}
+            slides={[{ src: item.previewImage, alt: item.title }]}
+            render={{ buttonPrev: () => null, buttonNext: () => null }}
+            carousel={{ finite: true }}
+          />
+        </>
       ) : item.isDownload ? (
         <a href={item.href} download style={actionStyle}>
           {item.ctaLabel}
@@ -322,11 +343,11 @@ export default function ClientDashboard({
       description:
         "Keep the foundational guide nearby as you begin finding your bearings across your financial life.",
       meta: "Included with registration",
-      href: "/files/CaddyBook.pdf",
-      ctaLabel: "Download CaddyBook",
+      href: "/caddybook",
+      ctaLabel: "Fill Out Your CaddyBook",
       badgeLabel: "Registrant Access",
       badgeTone: "success",
-      isDownload: true,
+      // isDownload: true,
     },
     {
       title: "Orientation ScoreCard",
@@ -349,6 +370,18 @@ export default function ClientDashboard({
       badgeLabel: "Registrant Access",
       badgeTone: "success",
     },
+    {
+      title: "Treasure Map",
+      description:
+        "A guided view of where you stand now, what matters most, and the terrain between you and your destination.",
+      meta: "Included with Core and Premium Programs",
+      href: "https://app.asset-map.com/i/wNnE11jm",
+      badgeLabel: "Registrant Access",
+      isExternal: true,
+      badgeTone: "success",
+      ctaLabel: "Fill Out Your Treasure Map",
+      isExternal: true,
+    },
   ];
   const orienteerBenefitItems = [
     {
@@ -358,17 +391,12 @@ export default function ClientDashboard({
       meta: "Included with Core and Premium Programs",
       badgeLabel: "Orienteer Benefit",
       badgeTone: "accent",
+      ctaLabel: "Preview Definitions",
+      isLightbox: true,
+      previewImage: "/buttonpreviews/dsd.png",
     },
     {
-      title: "Treasure Map",
-      description:
-        "A guided view of where you stand now, what matters most, and the terrain between you and your destination.",
-      meta: "Included with Core and Premium Programs",
-      badgeLabel: "Orienteer Benefit",
-      badgeTone: "accent",
-    },
-    {
-      title: "I-RL System (Inquiry Response Loop System)",
+      title: "Inquiry Response Loop System",
       description:
         "A direct loop for asking real-world financial questions and receiving clear, fiduciary-level responses.",
       meta: "Included with Core and Premium Programs",
@@ -380,8 +408,8 @@ export default function ClientDashboard({
     title: purchase.displayName,
     description:
       purchase.agreementSlug === "financial-orientation"
-        ? "Your foundational toolkit for financial clarity, including your Treasure Map and financial vocabulary."
-        : "Everything in Core, plus real-time structure and accountability built around your Treasure Map.",
+        ? "Expand upon your free Treasure Map and CaddyBook with a full year of orientation: 650+ DogStar Definitions, ScoreCard tracking, and unlimited orientation questions answered by caring fiduciaries."
+        : "Everything in Core, plus a real-time view of where you stand. Your Rangefinder links your accounts in one place, so your Treasure Map stays current all year.",
     meta: `${purchase.priceLabel} for one year of Caddy Service`,
     href: `/logged-in/checkout?agreement=${purchase.agreementSlug}`,
     ctaLabel: `Choose ${purchase.displayName}`,
@@ -771,7 +799,7 @@ export default function ClientDashboard({
               </>
             ) : (
               <>
-                Thanks for registering your account. Please checkout what you have unlocked and
+                Thanks for registering your account. Please check out what you have unlocked and
                 send us any questions you have about Financial Orientation.
               </>
             )}
@@ -821,7 +849,7 @@ export default function ClientDashboard({
                   margin: "0 0 0.35rem",
                 }}
               >
-                Orienteers Receive
+                Enrolled Orienteers Receive
               </h2>
               <p
                 style={{

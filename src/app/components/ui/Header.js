@@ -164,7 +164,9 @@ export default function Header() {
             CADDY BOOK + SCORECARD
           </Link>
         </li> */}
-        {isAuthenticated ? (<li className="ffc-nav-item">
+        {isAuthenticated ? (
+          <>
+          <li className="ffc-nav-item">
           <Link
             className={`ffc-nav-link ${pathName === "/caddybook" ? "active" : "" }`}
             href="/caddybook"
@@ -172,7 +174,21 @@ export default function Header() {
           >
             Caddy Book
           </Link>
-        </li>) : null}
+        </li>
+        <li className="ffc-nav-item">
+          <a
+            className={`ffc-nav-link`}
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://app.asset-map.com/i/wNnE11jm"
+            // onClick={handleNavClose}
+          >
+            Treasure Map
+          </a>
+        </li>
+        </>
+      
+      ) : null}
         <li className="ffc-nav-item ffc-nav-item-orientation">
           <Link
             className={`ffc-nav-link ${pathName === "/orientation" ? "active" : "" }`}
@@ -296,15 +312,29 @@ export default function Header() {
             </Link>
           </li> */}
           {isAuthenticated ? (
+          <>
           <li className="ffc-nav-mobile-item">
             <Link
               className={`ffc-nav-link ${pathName === "/caddybook" ? "active" : "" }`}
               href="/caddybook"
               onClick={handleNavClose}
-            >
+              >
               CADDY BOOK
             </Link>
-          </li>) : null}
+          </li>
+          <li className="ffc-nav-mobile-item">
+            <a
+              className="ffc-nav-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://app.asset-map.com/i/wNnE11jm"
+              onClick={handleNavClose}
+            >
+              Treasure Map
+            </a>
+          </li>
+          </>
+          ) : null}
           
           <li className="ffc-nav-mobile-item">
             <Link
