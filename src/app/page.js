@@ -15,6 +15,7 @@ import ButtonSection from "./components/home/ButtonSection";
 import Stat from "./components/home/Stat";
 import NewCta from "./components/home/NewCta";
 import SeeBegin from "./components/home/SeeBegin";
+import HolidayCarousel from "./components/ui/HolidayCarousel";
 
 export default function Home() {
   return (
@@ -151,6 +152,8 @@ export default function Home() {
             />
             {/* </div> */}
             {/* </div> */}
+
+            <HolidayCarousel />
 
               <SeeBegin />
             {/* <div>

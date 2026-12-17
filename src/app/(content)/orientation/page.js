@@ -282,6 +282,14 @@ export default function Orientation() {
               Orientation ScoreCard, DogStar Definitions + Supplements, and one
               year of Unlimited Orientation Q&amp;A.
             </p>
+            <div className={styles.planActions}>
+              <a href="/files/agreement.pdf" target="_blank" className="btn-primary">
+                View Agreement
+              </a>
+              <Link href="/register" className="btn-primary">
+                Enroll Today
+              </Link>
+            </div>
           </div>
           <div className={styles.planCard}>
             <h3>Premium</h3>
@@ -291,6 +299,14 @@ export default function Orientation() {
               and a personal financial aggregator for tracking saving, spending,
               budgeting, investing, and goals.
             </p>
+            <div className={styles.planActions}>
+              <a href="/files/agreement.pdf" target="_blank" className="btn-primary">
+                View Agreement
+              </a>
+              <Link href="/register" className="btn-primary">
+                Enroll Today
+              </Link>
+            </div>
           </div>
           <div className={styles.planCard}>
             <h3>The Real Deal</h3>
