@@ -8,6 +8,8 @@ import TempFooter from "./components/ui/TempFooter";
 import ScrollEffects from "./ScrollEffects";
 import { AuthProvider } from "./components/auth/AuthProvider";
 import SubHeader from "./components/ui/SubHeader";
+import Snowfall from "./components/ui/Snowfall";
+import { SNOW_ENABLED } from "@/data/siteSettings";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -61,6 +63,7 @@ export default function RootLayout({ children }) {
         <a className="skip-link" href="#main-content">Skip to main content</a>
         <AuthProvider>
           <ScrollEffects />
+          {SNOW_ENABLED && <Snowfall />}
           {/* <TopHeader /> */}
           <Header />
           <SubHeader />
